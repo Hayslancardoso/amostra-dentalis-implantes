@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecnologia e planejamento digital · Dentalis</title>
+<meta name="description" content="Tomografia 3D, scanner intraoral e cirurgia guiada: veja como funciona o planejamento digital dos implantes na Dentalis, em Caxias do Sul.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs rv"><a href="index.html">Início</a> / Tecnologia</div>
+      <p class="eyebrow rv">Planejamento digital</p>
+      <h1 class="rv" style="font-size:clamp(38px,5.4vw,72px)">Do exame ao sorriso,<br><span class="grad">tudo acontece em 3D.</span></h1>
+      <p class="lead rv">Clique em cada etapa da linha do tempo e veja como o seu implante é planejado no computador antes de chegar à cadeira.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap tl rv">
+      <div class="tl-track" id="track" role="tablist" aria-label="Etapas do planejamento digital"><div class="tl-prog" id="prog"></div></div>
+      <div class="glass tl-panel" id="panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow rv">Equipamentos</p><h2 class="rv">O que tem dentro<br>da nossa clínica.</h2></div>
+        <p class="rv">Investimos em tecnologia para que cada decisão clínica seja baseada em imagem e medida, não em suposição.</p>
+      </div>
+      <div class="bento">
+        <div class="card rv" data-tilt><div class="ico-box"><i data-i="scan"></i></div><h3>Tomógrafo cone beam</h3><p>Imagens 3D da sua arcada em segundos, com dose de radiação reduzida.</p></div>
+        <div class="card rv" style="--d:.08s" data-tilt><div class="ico-box"><i data-i="cpu"></i></div><h3>Scanner intraoral</h3><p>Uma câmera de alta velocidade cria o modelo digital dos dentes. Nada de massa.</p></div>
+        <div class="card rv" style="--d:.16s" data-tilt><div class="ico-box"><i data-i="box"></i></div><h3>Impressora 3D e fresadora</h3><p>Guias cirúrgicos e coroas produzidos aqui mesmo, com controle total da qualidade.</p></div>
+        <a href="index.html" class="card b-img b-wide rv" data-tilt><img src="img/raiox.webp" alt="Radiografia panorâmica dos dentes e ossos da face" loading="lazy"><div class="b-txt"><span class="pill blue">Software de planejamento</span><h3 style="margin-top:12px;font-size:28px">Tomografia + escaneamento = gêmeo digital</h3><p>Unimos osso, gengiva e dentes em um só modelo para posicionar cada implante com segurança.</p></div></a>
+        <div class="card rv" style="--d:.08s" data-tilt><div class="ico-box"><i data-i="shield"></i></div><h3>Biossegurança</h3><p>Esterilização com rastreabilidade por paciente e protocolos de centro cirúrgico.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow rv">Comparativo</p>
+      <h2 class="rv" style="margin-bottom:30px">Implante convencional × guiado</h2>
+      <div class="glass tbl-wrap rv">
+        <table class="cmp">
+          <thead><tr><th>Critério</th><th>Convencional</th><th class="hl">Dentalis guiado</th></tr></thead>
+          <tbody>
+            <tr><td>Planejamento em 3D antes da cirurgia</td><td class="n">—</td><td class="hl y">✓</td></tr>
+            <tr><td>Guia cirúrgico personalizado</td><td class="n">—</td><td class="hl y">✓</td></tr>
+            <tr><td>Moldagem sem massa (scanner)</td><td class="n">—</td><td class="hl y">✓</td></tr>
+            <tr><td>Cirurgia sem cortes extensos na gengiva</td><td class="n">—</td><td class="hl y">✓</td></tr>
+            <tr><td>Paciente vê o resultado antes de começar</td><td class="n">—</td><td class="hl y">✓</td></tr>
+            <tr><td>Possibilidade de dentes fixos em 24h</td><td class="y">✓</td><td class="hl y">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap"><div class="cta rv rv-s"><p class="eyebrow" style="justify-content:center">Seu plano digital</p><h2>Quer ver o seu sorriso<br>antes de começar?</h2><p>Na avaliação, você sai com a tomografia, o escaneamento e uma prévia do plano.</p><div class="hero-ctas"><a class="btn btn-blue" href="agenda.html?serv=avaliacao"><i data-i="calendar"></i>Agendar avaliação digital</a><a class="btn btn-ghost" href="quiz.html">Fazer o quiz</a></div></div></div>
+  </section>
+</main>
+<script>
+(function () {
+  var etapas = [
+    { t: 'Avaliação', dia: 'DIA 1', ic: 'user', img: 'img/consulta.webp', hud: 'ANAMNESE · FOTOS · EXAME CLÍNICO', h: 'Conversa e diagnóstico', p: 'Tudo começa ouvindo você: histórico de saúde, expectativas e o que mais incomoda no sorriso. Fazemos fotos, vídeo do sorriso e exame clínico completo.', s: [['45 min', 'de consulta'], ['12', 'fotos clínicas'], ['1', 'plano sob medida']] },
+    { t: 'Tomografia 3D', dia: 'DIA 1', ic: 'scan', img: 'img/raiox.webp', hud: 'CBCT · VOXEL 0,2 mm', h: 'Tomografia cone beam', p: 'Em poucos segundos, o tomógrafo gera um modelo 3D dos ossos da face. Medimos altura, espessura e densidade do osso onde cada implante vai ficar.', s: [['18 s', 'de exame'], ['0,2 mm', 'de resolução'], ['3D', 'reconstrução']] },
+    { t: 'Scanner intraoral', dia: 'DIA 1', ic: 'cpu', img: 'img/scanner.webp', hud: 'ESCANEAMENTO · 20 µm', h: 'Moldagem digital, sem massa', p: 'Uma pequena câmera percorre a boca e cria a cópia digital de dentes e gengiva, com precisão de micrômetros. Confortável e rápido.', s: [['3 min', 'por arcada'], ['20 µm', 'de precisão'], ['0 g', 'de massa']] },
+    { t: 'Plano virtual', dia: 'DIA 3', ic: 'layers', img: 'img/tomografia.webp', hud: 'FUSÃO CBCT + SCAN', h: 'Planejamento no computador', p: 'Unimos tomografia e escaneamento em um só modelo. O implantodontista posiciona cada implante virtualmente, desviando de nervos e seios da face, e você aprova o resultado na tela.', s: [['100%', 'previsível'], ['4', 'implantes simulados'], ['1', 'aprovação sua']] },
+    { t: 'Guia 3D', dia: 'DIA 5', ic: 'box', img: 'img/implante-modelo.webp', hud: 'IMPRESSÃO 3D · RESINA BIOCOMPATÍVEL', h: 'Guia cirúrgico impresso', p: 'O plano vira um guia físico, impresso em 3D, que se encaixa na sua boca e conduz a broca exatamente na posição, angulação e profundidade planejadas.', s: [['0,1 mm', 'de tolerância'], ['4 h', 'de impressão'], ['1', 'guia por paciente']] },
+    { t: 'Cirurgia guiada', dia: 'DIA 7', ic: 'target', img: 'img/implante.webp', hud: 'CARGA IMEDIATA · 24 h', h: 'Cirurgia rápida e dentes fixos', p: 'Com o guia, a cirurgia é mais curta e, em muitos casos, dispensa cortes e pontos. Quando indicado, a prótese provisória fixa é instalada em até 24 horas.', s: [['40 min', 'por implante'], ['24 h', 'dentes fixos'], ['sem', 'pontos, em muitos casos']] }
+  ];
+  var track = document.getElementById('track'), panel = document.getElementById('panel'), prog = document.getElementById('prog');
+  etapas.forEach(function (e, i) {
+    track.insertAdjacentHTML('beforeend', '<button class="tl-step" role="tab" data-i="' + i + '"><span class="n">' + D.icon(e.ic) + '</span><small>' + e.dia + '</small><span>' + e.t + '</span></button>');
+  });
+  var atual = 0, timer, t0, DUR = 7000, auto = true;
+  function render(i) {
+    atual = i; var e = etapas[i];
+    track.querySelectorAll('.tl-step').forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-selected', k === i); });
+    prog.style.width = (i / (etapas.length - 1) * 83.34) + '%';
+    panel.innerHTML = '<div class="pimg"><img src="' + e.img + '" alt=""><span class="hud">' + e.hud + '</span><span class="reticle"></span></div>' +
+      '<div class="pbody fade-swap"><span class="pill blue" style="align-self:start">Etapa ' + (i + 1) + ' de ' + etapas.length + ' · ' + e.dia + '</span><h3 style="font-size:clamp(26px,2.6vw,36px);margin:18px 0 14px">' + e.h + '</h3><p>' + e.p + '</p>' +
+      '<div class="specs">' + e.s.map(function (s) { return '<div><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>' +
+      '<div class="tl-ctrl"><button class="btn btn-ghost btn-icon" id="prev" aria-label="Etapa anterior"' + (i === 0 ? ' disabled' : '') + '>' + D.icon('chevL') + '</button><button class="btn btn-blue btn-icon" id="next" aria-label="Próxima etapa">' + D.icon(i === etapas.length - 1 ? 'arrow' : 'chevR') + '</button>' +
+      '<button class="auto" id="auto" style="background:none;border:0">' + D.icon(auto ? 'pause' : 'play') + (auto ? 'AUTO' : 'PAUSADO') + '<i></i></button></div></div>';
+    panel.querySelector('#prev').onclick = function () { stop(); render(Math.max(0, atual - 1)); };
+    panel.querySelector('#next').onclick = function () { stop(); if (atual === etapas.length - 1) location.href = 'agenda.html?serv=avaliacao'; else render(atual + 1); };
+    panel.querySelector('#auto').onclick = function () { auto ? stop() : (auto = true, render(atual)); };
+    t0 = performance.now();
+  }
+  function stop() { auto = false; var a = panel.querySelector('#auto'); if (a) a.innerHTML = D.icon('play') + 'PAUSADO<i></i>'; }
+  function tick(now) {
+    if (auto) {
+      var p = (now - t0) / DUR, bar = panel.querySelector('.auto i');
+      if (bar) bar.style.setProperty('--t', Math.min(p, 1));
+      if (p >= 1) render((atual + 1) % etapas.length);
+    }
+    timer = requestAnimationFrame(tick);
+  }
+  track.addEventListener('click', function (e) { var b = e.target.closest('.tl-step'); if (b) { stop(); render(+b.dataset.i); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { stop(); render(Math.min(etapas.length - 1, atual + 1)); } if (e.key === 'ArrowLeft') { stop(); render(Math.max(0, atual - 1)); } });
+  render(0); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

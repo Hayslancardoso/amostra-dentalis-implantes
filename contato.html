@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contato e localização · Dentalis Implantes</title>
+<meta name="description" content="Fale com a Dentalis em Caxias do Sul: endereço, horários, mapa e perguntas frequentes sobre implantes dentários e prótese protocolo.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="eyebrow rv">Contato · Caxias do Sul</p>
+      <h1 class="rv" style="font-size:clamp(34px,4.6vw,60px)">Vamos conversar sobre <span class="grad">o seu sorriso.</span></h1>
+      <p class="lead rv">Mande sua dúvida, venha tomar um café com a equipe ou chame no WhatsApp. Respondemos em horário comercial.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:90px">
+    <div class="wrap ct">
+      <form class="glass rv" id="f" novalidate>
+        <h3 style="margin:0">Envie uma mensagem</h3>
+        <div class="two">
+          <label class="f">Nome<input name="nome" autocomplete="name"><span class="hint"></span></label>
+          <label class="f">WhatsApp<input name="fone" inputmode="tel" placeholder="(54) 9 0000-0000"><span class="hint"></span></label>
+        </div>
+        <label class="f">Assunto<select name="assunto"><option>Implante unitário</option><option>Prótese protocolo (dentes em 24h)</option><option>Estética e lentes</option><option>Valores e parcelamento</option><option>Outro assunto</option></select></label>
+        <label class="f">Mensagem<textarea name="msg" rows="4" placeholder="Conte um pouco do seu caso"></textarea><span class="hint"></span></label>
+        <button class="btn btn-blue" id="env"><i data-i="send"></i>Enviar mensagem</button>
+        <p class="muted" style="font-size:12px;margin:0;display:flex;gap:8px"><i data-i="lock"></i>Demonstração: a mensagem fica só no seu navegador.</p>
+      </form>
+      <div style="display:grid;gap:16px">
+        <div class="info-list">
+          <div class="glass card rv"><i data-i="pin"></i><div><b>R. Amábile César Vial, 894</b><br><span class="muted" style="font-size:14px">Jardim Eldorado · Caxias do Sul - RS</span></div></div>
+          <div class="glass card rv" style="--d:.06s"><i data-i="clock"></i><div><b>Seg a sex · 8h às 18h</b><br><span class="muted" style="font-size:14px">Sábados · 8h às 12h</span></div></div>
+          <div class="glass card rv" style="--d:.12s"><i data-i="phone"></i><div><b>(54) 0000-0000</b> <span class="pill" style="margin-left:6px">fictício</span><br><button data-wa class="link-arrow" style="background:none;border:0;padding:0;font-size:14px;margin-top:6px">Abrir conversa no WhatsApp<i data-i="arrow"></i></button></div></div>
+        </div>
+        <div class="map rv"><iframe title="Mapa da Dentalis" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.%20Am%C3%A1bile%20C%C3%A9sar%20Vial%2C%20894%20-%20Jardim%20Eldorado%2C%20Caxias%20do%20Sul%20-%20RS&output=embed"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap" style="max-width:900px">
+      <p class="eyebrow rv">Perguntas frequentes</p>
+      <h2 class="rv" style="margin-bottom:24px">Antes de você perguntar</h2>
+      <div class="faq rv">
+        <details open><summary>A avaliação é paga?</summary><p>A primeira avaliação digital, com escaneamento e tomografia, é gratuita. Você sai com o plano de tratamento e o orçamento por escrito.</p></details>
+        <details><summary>Implante dói?</summary><p>A cirurgia é feita com anestesia local e, na técnica guiada, sem cortes grandes nem pontos na maioria dos casos. O pós-operatório costuma ser tranquilo, com analgésicos comuns.</p></details>
+        <details><summary>Quem usa dentadura pode fazer protocolo?</summary><p>Na maioria dos casos, sim. Com a tomografia avaliamos o osso disponível e, quando necessário, usamos enxerto ou implantes inclinados para evitar cirurgias maiores.</p></details>
+        <details><summary>Saio mesmo com dentes fixos em 24 horas?</summary><p>Quando o osso permite a carga imediata, sim: instalamos uma prótese provisória fixa no dia seguinte à cirurgia. A definitiva em zircônia entra após a cicatrização.</p></details>
+        <details><summary>Quais as formas de pagamento?</summary><p>Pix, cartão em até 12x sem juros e financiamento em até 36x (valores do site são ilustrativos). Simule na página <a href="protocolo.html#calculadora" style="color:var(--blue2)">Dentes em 24h</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f');
+  f.fone.oninput = function () {
+    var v = f.fone.value.replace(/\D/g, '').slice(0, 11), o = v;
+    if (v.length > 2) o = '(' + v.slice(0, 2) + ') ' + v.slice(2, 3) + (v.length > 3 ? ' ' + v.slice(3, 7) : '') + (v.length > 7 ? '-' + v.slice(7) : '');
+    f.fone.value = o;
+  };
+  var u = D.auth.user(); if (u && u.nome !== 'Visitante Demo') f.nome.value = u.nome;
+  function chk(el, ok, msg) { var l = el.closest('.f'); l.classList.toggle('err', !ok); l.classList.toggle('okk', ok); l.querySelector('.hint').textContent = ok ? '' : msg; return ok; }
+  f.onsubmit = function (e) {
+    e.preventDefault();
+    var a = chk(f.nome, f.nome.value.trim().length >= 3, 'Informe seu nome');
+    var b = chk(f.fone, f.fone.value.replace(/\D/g, '').length >= 10, 'Telefone com DDD');
+    var c = chk(f.msg, f.msg.value.trim().length >= 5, 'Escreva sua mensagem');
+    if (!(a && b && c)) return D.notify('Confira os campos destacados.', 'erro');
+    var bt = f.querySelector('#env'); bt.innerHTML = '<span class="spinner"></span>Enviando...'; bt.disabled = true;
+    setTimeout(function () {
+      var l = JSON.parse(localStorage.getItem('dentalis_msgs') || '[]');
+      l.push({ nome: f.nome.value.trim(), assunto: f.assunto.value, quando: new Date().toISOString() });
+      localStorage.setItem('dentalis_msgs', JSON.stringify(l));
+      f.innerHTML = '<div class="ok-box" style="padding:30px 10px"><div class="ok-ic">' + D.icon('check') + '</div><h3>Mensagem recebida!</h3><p class="muted">Obrigado, ' + l[l.length - 1].nome.split(' ')[0] + '. Na versão real, a equipe responderia pelo WhatsApp em até 1 hora útil.</p><a class="btn btn-blue" href="agenda.html?serv=avaliacao" style="margin-top:14px">' + D.icon('calendar') + 'Já quero agendar</a></div>';
+      D.notify('Mensagem enviada (simulação).', 'ok');
+    }, 900);
+  };
+})();
+</script>
+</body>
+</html>

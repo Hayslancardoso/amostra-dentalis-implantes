@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tratamentos · Dentalis Implantes em Caxias do Sul</title>
+<meta name="description" content="Implante unitário guiado, prótese protocolo, enxerto ósseo, coroas em zircônia, lentes de contato e clareamento na Dentalis, Caxias do Sul.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs rv"><a href="index.html">Início</a> / Tratamentos</div>
+      <p class="eyebrow rv">Tratamentos</p>
+      <h1 class="rv" style="font-size:clamp(38px,5.4vw,72px)">Cada dente tem<br><span class="grad">uma solução digital.</span></h1>
+      <p class="lead rv">Escolha uma categoria, veja os detalhes e agende direto pelo site. Todos os tratamentos começam com avaliação digital gratuita.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="tabs rv" role="tablist">
+        <button class="on" data-cat="todos">Todos</button>
+        <button data-cat="implantes">Implantes</button>
+        <button data-cat="protese">Prótese</button>
+        <button data-cat="estetica">Estética</button>
+        <button data-cat="clinica">Manutenção</button>
+      </div>
+      <div class="serv-grid" id="grid"></div>
+      <p class="muted" style="font-size:12px;margin-top:18px">*Valores fictícios de demonstração. O orçamento real depende da avaliação.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow rv">Pagamento facilitado</p>
+        <h2 class="rv">Dentes fixos que<br>cabem no orçamento.</h2>
+        <p class="muted rv" style="font-size:17px">Parcelamos em até 36 vezes no boleto ou cartão, com entrada flexível. Faça uma simulação agora mesmo, sem compromisso.</p>
+        <div class="hero-ctas rv"><a class="btn btn-champ" href="protocolo.html#calculadora"><i data-i="card"></i>Simular parcelas</a><a class="btn btn-ghost" href="quiz.html">Fazer o quiz</a></div>
+      </div>
+      <div class="media rv rv-r"><img src="img/implante-modelo.webp" alt="Modelo de implante dentário entre dentes" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var cats = { implantes: 'Implantes', protese: 'Prótese', estetica: 'Estética', clinica: 'Manutenção' };
+  var grid = document.getElementById('grid');
+  grid.innerHTML = D.db.get('servicos').map(function (s, i) {
+    return '<article class="card serv rv" data-cat="' + s.cat + '" style="--d:' + (i % 3) * .08 + 's" data-tilt>' +
+      '<div class="top"><div class="ico-box">' + D.icon(s.icone) + '</div><span class="pill ' + (s.preco ? '' : 'champ') + '">' + s.tag + '</span></div>' +
+      '<h3>' + s.nome + '</h3><p>' + s.desc + '</p>' +
+      '<div class="foot"><b>' + (s.preco ? '<small>a partir de</small>' + D.fmt.brl(s.preco) + '*' : '<small>primeira consulta</small>Gratuita') + '</b>' +
+      '<span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-det="' + s.id + '">Detalhes</button><a class="btn btn-blue btn-sm" href="agenda.html?serv=' + s.id + '">Agendar</a></span></div></article>';
+  }).join('');
+  function filtra(c) {
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === c); });
+    grid.querySelectorAll('.serv').forEach(function (el) { el.classList.toggle('hide', c !== 'todos' && el.dataset.cat !== c); });
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { filtra(b.dataset.cat); }); });
+  var h = location.hash.slice(1); if (cats[h]) filtra(h);
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-det]'); if (!b) return;
+    var s = D.db.servico(b.dataset.det);
+    var profs = D.db.get('profissionais').filter(function (p) { return p.servs.indexOf(s.id) > -1; });
+    D.modal('<div class="ico-box">' + D.icon(s.icone) + '</div><span class="pill blue">' + cats[s.cat] + '</span><h3 style="font-size:28px;margin-top:14px">' + s.nome + '</h3><p class="muted">' + s.desc + '</p>' +
+      '<div class="specs"><div><b>' + s.dur + ' min</b><small>duração média</small></div><div><b>' + (s.preco ? D.fmt.brl(s.preco) : 'Grátis') + '</b><small>a partir de*</small></div><div><b>36x</b><small>parcelamento</small></div></div>' +
+      '<p style="font-size:14px;margin-bottom:8px"><b>Quem realiza</b></p><div style="display:grid;gap:8px;margin-bottom:24px">' + profs.map(function (p) { return '<div class="ch" style="pointer-events:none"><img src="' + p.foto + '" alt=""><div><b>' + p.nome + '</b><small>' + p.esp + '</small></div></div>'; }).join('') + '</div>' +
+      '<a class="btn btn-blue" style="width:100%" href="agenda.html?serv=' + s.id + '">' + D.icon('calendar') + 'Agendar este tratamento</a>');
+  });
+})();
+</script>
+</body>
+</html>

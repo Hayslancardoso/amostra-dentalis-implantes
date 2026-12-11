@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel · Dentalis Implantes</title>
+<meta name="description" content="Acompanhe as etapas do seu tratamento de implantes na Dentalis e, na visão do empresário, veja agenda, funil de avaliações e integração com o Google Agenda.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="padding-bottom:34px">
+    <div class="wrap">
+      <p class="eyebrow rv" id="hello">Painel</p>
+      <h1 class="rv" style="font-size:clamp(32px,4.2vw,54px)" id="titulo">Seu tratamento, <span class="grad">etapa por etapa.</span></h1>
+      <div class="tabs dash-tabs rv" role="tablist" style="margin-top:26px">
+        <button class="on" data-v="pac" role="tab">Meu tratamento</button>
+        <button data-v="emp" role="tab">Visão do empresário</button>
+      </div>
+    </div>
+  </section>
+  <section style="padding-bottom:110px">
+    <div class="wrap">
+      <!-- ============ PACIENTE ============ -->
+      <div class="view dash" id="v-pac">
+        <div class="glass card s8 rv">
+          <div class="panel-h"><h3><i data-i="activity"></i>Implantes inferiores · plano guiado</h3><span class="pill blue">Exemplo de tratamento</span></div>
+          <div class="prog-big"><div class="row"><div><small class="muted">Progresso</small><br><b><span data-count="57">0</span>%</b></div><span class="muted" style="font-size:14px">Etapa 4 de 7</span></div><div class="bar"><i id="pbar"></i></div></div>
+          <ul class="trt" id="etapas"></ul>
+        </div>
+        <div class="stack">
+        <div class="glass card rv" style="--d:.1s">
+          <div class="panel-h"><h3><i data-i="calendar"></i>Próximas consultas</h3></div>
+          <div class="list-ag" id="minhas"></div>
+          <a class="btn btn-blue btn-sm" href="agenda.html" style="margin-top:18px;width:100%;justify-content:center"><i data-i="plus"></i>Agendar consulta</a>
+        </div>
+        <div class="glass card rv">
+          <div class="panel-h"><h3><i data-i="card"></i>Sua simulação</h3></div>
+          <div id="sim"></div>
+        </div>
+        <div class="glass card rv" style="--d:.16s">
+          <div class="panel-h"><h3><i data-i="shield"></i>Cuidados desta etapa</h3></div>
+          <ul class="checks" style="font-size:14px">
+            <li><i data-i="check"></i>Alimentos frios e pastosos nas primeiras 48h</li>
+            <li><i data-i="check"></i>Bochecho com clorexidina 2x ao dia por 7 dias</li>
+            <li><i data-i="check"></i>Evite esforço físico intenso por 3 dias</li>
+            <li><i data-i="check"></i>Não fume durante a cicatrização</li>
+          </ul>
+          <button class="btn btn-ghost btn-sm" data-wa style="margin-top:16px;width:100%;justify-content:center"><i data-i="chat"></i>Tirar dúvida com a equipe</button>
+        </div>
+        </div>
+        <div class="glass card s12 rv" style="--d:.08s">
+          <div class="panel-h"><h3><i data-i="file"></i>Documentos</h3></div>
+          <div class="list-ag docs-grid" id="docs"></div>
+        </div>
+      </div>
+
+      <!-- ============ EMPRESÁRIO ============ -->
+      <div class="view dash" id="v-emp">
+        <div class="glass card kpi s3 rv"><small><i data-i="calendar"></i>Consultas hoje</small><b id="k-hoje">0</b><span class="up" id="k-hoje-s"></span></div>
+        <div class="glass card kpi s3 rv" style="--d:.06s"><small><i data-i="users"></i>Novos pacientes no mês</small><b data-count="38">0</b><span class="up">▲ 18% vs. mês anterior</span></div>
+        <div class="glass card kpi s3 rv" style="--d:.12s"><small><i data-i="star"></i>Nota no Google</small><b data-count="4.9">0</b><span class="up">407 avaliações reais</span></div>
+        <div class="glass card kpi s3 rv" style="--d:.18s"><small><i data-i="trend"></i>Avaliação → tratamento</small><b><span data-count="62">0</span>%</b><span class="up">▲ 7 p.p. com o quiz</span></div>
+
+        <div class="glass card s8 rv">
+          <div class="panel-h"><h3><i data-i="star"></i>Funil de avaliações no Google</h3><button class="btn btn-ghost btn-sm" id="pedir"><i data-i="send"></i>Pedir avaliação</button></div>
+          <p class="muted" style="font-size:14px;margin:-6px 0 20px">Após cada alta, o paciente recebe um convite automático por WhatsApp. Últimos 90 dias (números fictícios).</p>
+          <div class="funnel" id="funil"></div>
+        </div>
+        <div class="glass card s4 gcal-card rv" style="--d:.1s">
+          <div class="panel-h"><h3><span style="color:#4285F4;display:flex"><i data-i="google"></i></span>Google Agenda</h3></div>
+          <p class="muted" style="font-size:14px;margin:0">Cada agendamento feito no site vira um evento na agenda da clínica, com aviso no celular da equipe.</p>
+          <div class="gc-status" id="gcs"></div>
+          <button class="btn btn-blue" id="gcb" style="width:100%;justify-content:center"></button>
+          <div class="notifs" id="gcn"></div>
+        </div>
+
+        <div class="glass card s8 rv">
+          <div class="panel-h"><h3><i data-i="clock"></i>Agenda dos próximos dias</h3><span class="pill champ"><i data-i="sparkles"></i>Destaque = marcado pelo site</span></div>
+          <div class="list-ag" id="agHoje"></div>
+        </div>
+        <div class="glass card s4 rv" style="--d:.1s">
+          <div class="panel-h"><h3><i data-i="target"></i>Leads do quiz</h3></div>
+          <div class="list-ag" id="leads"></div>
+          <div style="margin-top:22px;display:flex;justify-content:center"><div class="phone-mock"><div class="scr" id="phone"><div class="tm" id="ptm">09:41</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var I = D.icon, u = D.auth.user() || { nome: 'Paciente' }, first = u.nome.split(' ')[0];
+  document.getElementById('hello').textContent = 'Olá, ' + first;
+
+  /* ---------- abas ---------- */
+  var tabs = document.querySelectorAll('.dash-tabs button');
+  function abre(v) {
+    tabs.forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-selected', b.dataset.v === v); });
+    document.getElementById('v-pac').classList.toggle('on', v === 'pac');
+    document.getElementById('v-emp').classList.toggle('on', v === 'emp');
+    document.getElementById('titulo').innerHTML = v === 'emp' ? 'Sua clínica <span class="grad">em tempo real.</span>' : 'Seu tratamento, <span class="grad">etapa por etapa.</span>';
+    history.replaceState(null, '', location.pathname + location.search + (v === 'emp' ? '#empresario' : ''));
+    if (v === 'emp') anima(); else document.getElementById('pbar').style.width = '57%';
+    document.querySelectorAll('#v-' + v + ' .rv').forEach(function (el) { el.classList.add('in'); });
+  }
+  tabs.forEach(function (b) { b.onclick = function () { abre(b.dataset.v); }; });
+  window.addEventListener('hashchange', function () { abre(location.hash === '#empresario' ? 'emp' : 'pac'); });
+
+  /* ---------- paciente ---------- */
+  var ET = [['Avaliação digital', 'Consulta e escaneamento intraoral', 'done', '12 ago'], ['Tomografia 3D', 'Cone beam · laudo anexado', 'done', '12 ago'], ['Plano virtual aprovado', 'Posição de 4 implantes definida', 'done', '26 ago'], ['Cirurgia guiada', 'Guia impresso em 3D · carga imediata', 'now', 'em andamento'], ['Osseointegração', 'Cerca de 90 dias com prótese provisória', '', 'previsto dez'], ['Escaneamento final', 'Cópia digital da gengiva cicatrizada', '', 'previsto mar'], ['Prótese definitiva', 'Zircônia fresada em CAD/CAM', '', 'previsto mar']];
+  document.getElementById('etapas').innerHTML = ET.map(function (e, k) {
+    return '<li class="' + e[2] + '"><span class="st">' + (e[2] === 'done' ? I('check') : k + 1) + '</span><div><b>' + e[0] + '</b><small>' + e[1] + '</small></div><span class="pill' + (e[2] === 'now' ? ' blue' : e[2] === 'done' ? ' ok' : '') + '">' + e[3] + '</span></li>';
+  }).join('');
+
+  var hojeS = D.fmt.ymd(new Date());
+  var ags = D.db.get('agendamentos');
+  var minhas = ags.filter(function (a) { return !a.seed && a.data >= hojeS; }).sort(ordem);
+  function ordem(a, b) { return (a.data + a.hora) < (b.data + b.hora) ? -1 : 1; }
+  function linha(a, extra) {
+    var s = D.db.servico(a.servId), p = D.db.prof(a.profId);
+    return '<div class="la' + (extra || '') + '"><span class="h">' + a.hora + '</span><div><b style="font-weight:500">' + (s ? s.nome : '') + '</b><small>' + D.fmt.dataCurta(a.data) + ' · ' + (p ? p.nome : '') + '</small></div>';
+  }
+  document.getElementById('minhas').innerHTML = minhas.length ? minhas.slice(0, 3).map(function (a) { return linha(a) + '<span class="pill ok">confirmada</span></div>'; }).join('')
+    : '<div class="la"><span class="h">' + I('calendar') + '</span><div><b style="font-weight:500">Nenhuma consulta marcada</b><small>Agende sua próxima etapa</small></div></div>';
+
+  var sim = JSON.parse(localStorage.getItem('dentalis_sim') || 'null');
+  document.getElementById('sim').innerHTML = sim
+    ? '<p class="muted" style="font-size:13px;margin:0">' + sim.desc + '</p><b style="display:block;font:600 34px var(--fh);margin:12px 0 2px">' + sim.n + 'x ' + D.fmt.brl(sim.parcela) + '</b><small class="muted">Total ' + D.fmt.brl(sim.total) + ' · salva em ' + new Date(sim.quando).toLocaleDateString('pt-BR') + '</small><a class="link-arrow" href="protocolo.html#calculadora" style="margin-top:18px">Refazer simulação' + I('arrow') + '</a>'
+    : '<p class="muted" style="font-size:14px;margin:0">Você ainda não simulou as parcelas da prótese protocolo.</p><a class="btn btn-champ btn-sm" href="protocolo.html#calculadora" style="margin-top:18px">' + I('card') + 'Simular agora</a>';
+
+  var DOCS = [['Tomografia 3D', 'Laudo + arquivo DICOM', 'scan'], ['Plano cirúrgico', 'Posição dos implantes', 'target'], ['Orçamento aprovado', '12x sem juros', 'file'], ['Receita pós-operatória', 'Assinada digitalmente', 'shield']];
+  document.getElementById('docs').innerHTML = DOCS.map(function (d, k) {
+    return '<button class="la" data-doc="' + k + '" style="text-align:left;width:100%"><span class="h" style="color:var(--champ)">' + I(d[2]) + '</span><div><b style="font-weight:500">' + d[0] + '</b><small>' + d[1] + '</small></div>' + I('chevR') + '</button>';
+  }).join('');
+  document.querySelectorAll('[data-doc]').forEach(function (b) {
+    b.onclick = function () {
+      var d = DOCS[+b.dataset.doc];
+      D.modal('<span class="pill champ">' + I(d[2]) + 'Documento</span><h3 style="margin:14px 0 6px">' + d[0] + '</h3><p class="muted">' + d[1] + '. Nesta demonstração os documentos são ilustrativos. No site real, o paciente baixa o PDF direto daqui, com acesso protegido por login.</p>' +
+        (d[2] === 'scan' ? '<img src="img/tomografia.webp" alt="Tomografia ilustrativa" style="border-radius:16px;margin-top:10px;width:100%;max-height:260px;object-fit:cover">' : '') +
+        '<button class="btn btn-blue" data-close style="margin-top:20px">' + I('download') + 'Baixar PDF (demonstração)</button>');
+    };
+  });
+
+  /* ---------- empresário ---------- */
+  var ate = new Date(); ate.setDate(ate.getDate() + 3); var ateS = D.fmt.ymd(ate);
+  var prox = ags.filter(function (a) { return a.data >= hojeS && a.data <= ateS; }).sort(ordem);
+  var nHoje = ags.filter(function (a) { return a.data === hojeS; }).length, nSite = ags.filter(function (a) { return !a.seed; }).length;
+  document.getElementById('k-hoje').textContent = nHoje;
+  document.getElementById('k-hoje-s').textContent = nSite ? '+' + nSite + ' marcada(s) pelo site' : 'agenda do dia';
+  document.getElementById('agHoje').innerHTML = prox.map(function (a) {
+    return linha(a, a.seed ? '' : ' new').replace('<small>', '<small>' + a.cliente + ' · ') + '<span class="pill' + (a.seed ? '' : ' champ') + '">' + (a.origem || 'Site') + '</span></div>';
+  }).join('') || '<p class="muted">Sem consultas nos próximos dias.</p>';
+
+  var quiz = JSON.parse(localStorage.getItem('dentalis_quiz') || 'null');
+  var LEADS = [['Valdir C.', 82, 'há 2 h'], ['Neiva P.', 71, 'ontem'], ['Gilmar T.', 94, 'ontem']];
+  if (quiz) LEADS.unshift([first + ' (você)', quiz.pct, 'agora']);
+  document.getElementById('leads').innerHTML = LEADS.slice(0, 4).map(function (l, k) {
+    return '<div class="la' + (quiz && k === 0 ? ' new' : '') + '"><span class="h">' + l[1] + '%</span><div><b style="font-weight:500">' + l[0] + '</b><small>Compatibilidade · ' + l[2] + '</small></div></div>';
+  }).join('');
+
+  var FUNIL = [['Convites enviados', 520], ['Abriram o link', 431], ['Responderam', 344], ['Deram 5 estrelas', 318], ['Publicadas no Google', 287]];
+  document.getElementById('funil').innerHTML = FUNIL.map(function (f) {
+    return '<div class="fn"><span>' + f[0] + '</span><div class="tr"><i data-w="' + (f[1] / FUNIL[0][1] * 100) + '"></i><span>' + f[1] + '</span></div><em>' + Math.round(f[1] / FUNIL[0][1] * 100) + '%</em></div>';
+  }).join('');
+  var animado = false;
+  function anima() {
+    if (animado) return; animado = true;
+    setTimeout(function () { document.querySelectorAll('#funil .tr i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); }, 200);
+  }
+
+  document.getElementById('pedir').onclick = function () {
+    var m = D.modal('<span class="pill blue">' + I('send') + 'Convite de avaliação</span><h3 style="margin:14px 0 8px">Mensagem que o paciente recebe</h3>' +
+      '<div class="card" style="font-size:14.5px;line-height:1.6;margin:12px 0">Oi, Rosane! Aqui é a equipe Dentalis 💙 Foi um prazer cuidar do seu sorriso. Se puder, conta pra gente como foi a experiência? Leva 30 segundos: <u style="color:var(--blue2)">g.page/dentalis/review</u></div>' +
+      '<label class="f">Paciente<select><option>Rosane Dal Bó · alta em 09/12</option><option>Jair Pezzi · alta em 05/12</option><option>Simone Guerra · manutenção</option></select></label>' +
+      '<button class="btn btn-blue" id="env" style="margin-top:18px">' + I('send') + 'Enviar convite (simulado)</button>');
+    m.querySelector('#env').onclick = function () { m.close(); D.notify('Convite enviado (simulação). Nenhuma mensagem real foi disparada.', 'ok'); };
+  };
+
+  /* Google Agenda */
+  var gcs = document.getElementById('gcs'), gcb = document.getElementById('gcb'), gcn = document.getElementById('gcn'), phone = document.getElementById('phone');
+  var NOTS = prox.slice(0, 3).map(function (a) { var s = D.db.servico(a.servId); return [(a.seed ? 'Novo evento' : 'Agendado pelo site'), a.cliente + ' · ' + (s ? s.nome.split(' · ')[0] : ''), D.fmt.dataCurta(a.data) + ' às ' + a.hora]; });
+  function gcRender() {
+    var on = D.gcal.get();
+    gcs.className = 'gc-status' + (on ? ' on' : '');
+    gcs.innerHTML = on ? I('check') + '<div><b style="color:var(--ok)">Conectado (demonstração)</b><br><small class="muted">agenda@dentalis.demo · sincroniza a cada novo agendamento</small></div>'
+      : I('lock') + '<div><b>Não conectado</b><br><small class="muted">Conecte para receber os agendamentos no Google Agenda</small></div>';
+    gcb.className = 'btn ' + (on ? 'btn-ghost' : 'btn-blue');
+    gcb.innerHTML = on ? 'Desconectar' : '<span style="display:flex">' + I('google') + '</span>Conectar Google Agenda';
+    gcn.innerHTML = on ? NOTS.map(function (n) { return '<div class="nt"><span class="gi" style="color:#4285F4">' + I('calendar') + '</span><div><b style="font-weight:500">' + n[0] + '</b><small>' + n[1] + ' · ' + n[2] + '</small></div></div>'; }).join('') : '';
+    phone.innerHTML = '<div class="tm">' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
+      (on ? NOTS.map(function (n, k) { return '<div class="pn" style="animation-delay:' + (k * .25) + 's"><b>' + I('calendar') + 'GOOGLE AGENDA</b>' + n[1] + '<br>' + n[2] + '</div>'; }).join('')
+        : '<div class="pn" style="text-align:center;opacity:.7">Conecte o Google Agenda para ver os avisos aqui</div>');
+  }
+  gcb.onclick = function () {
+    if (D.gcal.get()) { D.gcal.set(false); gcRender(); D.notify('Google Agenda desconectado.', 'info'); return; }
+    gcb.innerHTML = '<span class="spinner"></span>Conectando...'; gcb.disabled = true;
+    setTimeout(function () { gcb.disabled = false; D.gcal.set(true); gcRender(); D.notify('Google Agenda conectado (demonstração). ' + NOTS.length + ' eventos sincronizados.', 'ok'); }, 1200);
+  };
+  gcRender();
+
+  abre(location.hash === '#empresario' ? 'emp' : 'pac');
+})();
+</script>
+</body>
+</html>

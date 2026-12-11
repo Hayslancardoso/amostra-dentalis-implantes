@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz: você é candidato a implante? · Dentalis</title>
+<meta name="description" content="Responda 6 perguntas rápidas e descubra se você tem perfil para implantes dentários ou prótese protocolo. Dentalis, Caxias do Sul.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="padding-bottom:40px;text-align:center">
+    <div class="wrap">
+      <p class="eyebrow rv" style="justify-content:center">Quiz · 60 segundos</p>
+      <h1 class="rv" style="font-size:clamp(34px,4.6vw,60px)">Você é candidato <span class="grad">a implante?</span></h1>
+      <p class="lead rv" style="margin:0 auto">Seis perguntas rápidas. No final, você vê seu perfil e já escolhe um horário para a avaliação digital.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="glass quiz rv" id="quiz"></div>
+      <p class="muted" style="text-align:center;font-size:12px;margin-top:16px">Este quiz é educativo e não substitui a avaliação clínica.</p>
+    </div>
+  </section>
+</main>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#D9C3A0"/></linearGradient></defs></svg>
+<script>
+(function () {
+  var Q = [
+    { q: 'Qual é a sua situação hoje?', o: [['Perdi um ou poucos dentes', 3], ['Perdi vários dentes', 3], ['Uso dentadura ou ponte móvel', 3], ['Ainda tenho todos os dentes', 0]] },
+    { q: 'Há quanto tempo você perdeu o dente (ou os dentes)?', o: [['Menos de 1 ano', 3], ['Entre 1 e 5 anos', 2], ['Mais de 5 anos', 1], ['Ainda não perdi, mas vou precisar extrair', 3]] },
+    { q: 'O que mais te incomoda?', o: [['Mastigar com dificuldade', 3], ['Vergonha de sorrir', 3], ['Dentadura solta ou machucando', 3], ['Nada me incomoda por enquanto', 1]] },
+    { q: 'Você fuma?', o: [['Não', 3], ['Parei de fumar', 3], ['Sim, poucos cigarros por dia', 2], ['Sim, mais de um maço por dia', 1]] },
+    { q: 'Tem diabetes ou outra condição de saúde?', o: [['Não tenho', 3], ['Tenho, mas está controlada', 2], ['Tenho e não está controlada', 1], ['Não sei dizer', 2]] },
+    { q: 'Quando você gostaria de resolver?', o: [['O quanto antes', 3], ['Nos próximos 3 meses', 3], ['Ainda este ano', 2], ['Só estou pesquisando', 1]] }
+  ];
+  var box = document.getElementById('quiz'), i = 0, pts = [], L = 'ABCD';
+  function pergunta() {
+    var q = Q[i];
+    box.innerHTML = '<div class="q-top"><span>PERGUNTA ' + (i + 1) + ' DE ' + Q.length + '</span>' + (i ? '<button class="link-arrow" id="back" style="background:none;border:0;font-size:13px">' + D.icon('chevL') + 'Voltar</button>' : '<span>' + D.icon('clock') + ' 1 min</span>') + '</div>' +
+      '<div class="q-bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div><div class="fade-swap"><h2 style="font-size:clamp(24px,2.8vw,34px)">' + q.q + '</h2>' +
+      '<div class="q-opts">' + q.o.map(function (o, k) { return '<button class="q-opt' + (pts[i] && pts[i].k === k ? ' sel' : '') + '" data-k="' + k + '"><span class="k">' + L[k] + '</span>' + o[0] + '</button>'; }).join('') + '</div></div>';
+    requestAnimationFrame(function () { box.querySelector('.q-bar i').style.width = ((i + 1) / Q.length * 100) + '%'; });
+    box.querySelectorAll('.q-opt').forEach(function (b) {
+      b.onclick = function () { b.classList.add('sel'); pts[i] = { k: +b.dataset.k, v: q.o[+b.dataset.k][1], r: q.o[+b.dataset.k][0] }; setTimeout(function () { i++; i < Q.length ? pergunta() : resultado(); }, 320); };
+    });
+    var bk = box.querySelector('#back'); if (bk) bk.onclick = function () { i--; pergunta(); };
+  }
+  function resultado() {
+    var soma = pts.reduce(function (a, p) { return a + p.v; }, 0), pct = Math.round(soma / (Q.length * 3) * 100);
+    var dentadura = pts[0].k === 2 || pts[0].k === 1;
+    var nivel = pct >= 75 ? ['Excelente candidato', 'Seu perfil é muito favorável para implantes' + (dentadura ? ' e, possivelmente, para a prótese protocolo com dentes fixos em 24h.' : '.') + ' O próximo passo é a avaliação digital com tomografia.']
+      : pct >= 50 ? ['Bom candidato', 'Você tem boas chances de fazer implantes. Alguns pontos precisam ser avaliados de perto, e a tomografia 3D vai mostrar exatamente o que é possível.']
+        : ['Vale uma avaliação', 'Algumas respostas pedem atenção, mas hoje muitos casos antes considerados difíceis são resolvidos com enxerto e cirurgia guiada. Vamos olhar com calma?'];
+    localStorage.setItem('dentalis_quiz', JSON.stringify({ pct: pct, nivel: nivel[0], resp: pts.map(function (p) { return p.r; }), quando: new Date().toISOString() }));
+    var serv = dentadura ? 'protocolo' : 'avaliacao';
+    box.innerHTML = '<div class="q-res fade-swap"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="80"/><circle class="fgc" cx="90" cy="90" r="80"/></svg><b><span data-count="' + pct + '">0</span>%</b></div>' +
+      '<span class="pill ok">' + D.icon('check') + 'Compatibilidade</span><h2 style="margin-top:16px;font-size:clamp(28px,3.2vw,42px)">' + nivel[0] + '</h2><p class="muted" style="max-width:520px;margin:0 auto 30px;font-size:17px">' + nivel[1] + '</p>' +
+      '<div class="hero-ctas" style="justify-content:center"><a class="btn btn-blue" href="agenda.html?serv=' + serv + '&origem=quiz">' + D.icon('calendar') + 'Escolher horário da avaliação</a><button class="btn btn-ghost" id="refazer">Refazer quiz</button></div></div>';
+    requestAnimationFrame(function () { setTimeout(function () { box.querySelector('.fgc').style.strokeDashoffset = 502 - 502 * pct / 100; }, 60); });
+    D.counters(box);
+    box.querySelector('#refazer').onclick = function () { i = 0; pts = []; pergunta(); };
+    D.notify('Resultado salvo. Agora é só escolher o horário!', 'info');
+  }
+  pergunta();
+})();
+</script>
+</body>
+</html>

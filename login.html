@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Dentalis Centro Avançado de Implantes Dentários</title>
+<meta name="description" content="Acesse a área do paciente da Dentalis: agenda online, planejamento digital e acompanhamento do seu tratamento com implantes.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main class="login">
+  <section class="login-art">
+    <img src="img/login.webp" alt="Mulher sorrindo com dentes saudáveis">
+    <a href="login.html"><img class="logo" src="img/logo-light.webp" alt="Dentalis Odontologia Integrada" width="200" height="128"></a>
+    <div>
+      <p class="eyebrow rv">Área do paciente</p>
+      <h1 class="rv" style="--d:.1s">Seu novo sorriso começa <span class="grad">em um plano digital.</span></h1>
+      <div class="glass rv" style="--d:.2s">
+        <span class="stars"><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i></span>
+        <span><b>4,9</b> no Google · 407 avaliações</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="login-side">
+    <div class="login-box">
+      <p class="eyebrow">Acesso seguro</p>
+      <h2>Entrar na Dentalis</h2>
+      <p class="muted">Acompanhe seu tratamento, agende consultas e veja seu planejamento 3D.</p>
+      <form id="f" novalidate>
+        <label class="f">Nome completo
+          <input name="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+          <span class="hint"></span>
+        </label>
+        <label class="f">E-mail
+          <input name="email" type="email" autocomplete="email" placeholder="voce@email.com">
+          <span class="hint"></span>
+        </label>
+        <label class="f">Senha
+          <span class="pw"><input name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"><button type="button" id="eye" aria-label="Mostrar senha"><i data-i="eye"></i></button></span>
+          <span class="strength" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="hint"></span>
+        </label>
+        <button class="btn btn-blue" type="submit" id="go">Entrar <i data-i="arrow"></i></button>
+      </form>
+      <p class="login-note"><i data-i="lock"></i><span>Demonstração: seus dados ficam só neste navegador e não são enviados para nenhum servidor.</span></p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  function nextPage() { var n = new URLSearchParams(location.search).get('next') || ''; return /^[a-z0-9-]+\.html/.test(n) ? n : 'index.html'; }
+  if (D.auth.user()) { location.replace(nextPage()); return; }
+  var f = document.getElementById('f');
+  var regras = {
+    nome: function (v) { return v.trim().split(/\s+/).length >= 2 && v.trim().length >= 5 ? '' : 'Informe nome e sobrenome.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Digite um e-mail válido.'; },
+    senha: function (v) { return v.length >= 6 ? '' : 'A senha precisa de pelo menos 6 caracteres.'; }
+  };
+  function check(inp) {
+    var msg = regras[inp.name](inp.value), lab = inp.closest('.f');
+    lab.classList.toggle('err', !!msg); lab.classList.toggle('okk', !msg);
+    lab.querySelector('.hint').textContent = msg; return !msg;
+  }
+  f.querySelectorAll('input').forEach(function (i) {
+    i.addEventListener('blur', function () { if (i.value) check(i); });
+    i.addEventListener('input', function () { if (i.closest('.f').classList.contains('err')) check(i); });
+  });
+  var bars = f.querySelectorAll('.strength i'), cores = ['#F87171', '#FBBF24', '#60A5FA', '#34D399'];
+  f.senha.addEventListener('input', function () {
+    var v = this.value, s = 0;
+    if (v.length >= 6) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if (/\d/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v) || v.length > 10) s++;
+    bars.forEach(function (b, i) { b.style.background = i < s ? cores[s - 1] : ''; });
+  });
+  document.getElementById('eye').addEventListener('click', function () { f.senha.type = f.senha.type === 'password' ? 'text' : 'password'; });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = [f.nome, f.email, f.senha].map(check).every(Boolean);
+    if (!ok) { D.notify('Confira os campos destacados.', 'erro'); return; }
+    var b = document.getElementById('go'); b.innerHTML = '<span class="spinner"></span> Entrando...'; b.disabled = true;
+    D.auth.login(f.nome.value, f.email.value);
+    setTimeout(function () { location.href = nextPage(); }, 700);
+  });
+})();
+</script>
+</body>
+</html>

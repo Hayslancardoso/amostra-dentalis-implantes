@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipe e história · Dentalis Implantes</title>
+<meta name="description" content="Conheça a equipe da Dentalis, centro avançado de implantes dentários em Caxias do Sul: implantodontia, prótese CAD/CAM e estética com planejamento digital.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <p class="eyebrow rv">Equipe · desde 2005</p>
+        <h1 class="rv" style="font-size:clamp(34px,4.6vw,60px)">Gente que planeja <span class="grad">cada milímetro.</span></h1>
+        <p class="lead rv">A Dentalis nasceu em Caxias do Sul com uma ideia simples: implante bom é implante planejado. Hoje unimos tomografia, scanner e cirurgia guiada com um atendimento que conhece cada paciente pelo nome.</p>
+        <div class="hero-stats rv" style="margin-top:40px">
+          <div class="stat"><b>+<span data-count="20">0</span></b><span>anos de clínica</span></div>
+          <div class="stat"><b><span data-count="8400">0</span>*</b><span>implantes instalados</span></div>
+          <div class="stat"><b><span data-count="4.9">0</span>★</b><span>407 avaliações Google</span></div>
+        </div>
+      </div>
+      <div class="media rv rv-r"><img src="img/consulta.webp" alt="Dentista conversando com paciente no consultório" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:60px">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Corpo clínico</p><h2 class="rv">Especialistas que trabalham juntos</h2></div><p class="rv">Cada caso é discutido entre cirurgião, protesista e esteticista antes da primeira etapa. Nomes e registros abaixo são fictícios.</p></div>
+      <div class="team" id="team"></div><p class="muted" style="font-size:12px;margin-top:18px">*Números ilustrativos para a demonstração.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Como trabalhamos</p><h2 class="rv">Quatro compromissos</h2></div></div>
+      <div class="values">
+        <div class="glass card rv"><span class="ico-box" style="margin-bottom:18px"><i data-i="target"></i></span><h3>Planejar antes</h3><p>Nenhum implante sem tomografia e plano virtual aprovado por você.</p></div>
+        <div class="glass card rv" style="--d:.08s"><span class="ico-box" style="margin-bottom:18px"><i data-i="eye"></i></span><h3>Mostrar tudo</h3><p>Você vê na tela cada etapa, prazo e valor antes de decidir.</p></div>
+        <div class="glass card rv" style="--d:.16s"><span class="ico-box" style="margin-bottom:18px"><i data-i="shield"></i></span><h3>Materiais certificados</h3><p>Implantes com rastreabilidade e garantia registrada no seu prontuário.</p></div>
+        <div class="glass card rv" style="--d:.24s"><span class="ico-box" style="margin-bottom:18px"><i data-i="users"></i></span><h3>Acompanhar sempre</h3><p>Revisões programadas e canal direto com a equipe depois da alta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="glass cta rv">
+        <p class="eyebrow" style="justify-content:center">Primeira consulta</p>
+        <h2>Conheça a equipe pessoalmente.</h2>
+        <p>A avaliação digital com tomografia é gratuita na primeira consulta.</p>
+        <div class="hero-ctas"><a class="btn btn-blue" href="agenda.html?serv=avaliacao"><i data-i="calendar"></i>Agendar avaliação</a><a class="btn btn-ghost" href="contato.html">Como chegar<i data-i="arrow"></i></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var I = D.icon;
+  document.getElementById('team').innerHTML = D.db.get('profissionais').map(function (p, k) {
+    return '<article class="glass card doc rv" style="--d:' + (k * .1) + 's"><div class="ph"><img src="' + p.foto + '" alt="' + p.nome + '" loading="lazy"></div><div class="info"><small>' + p.cro + '</small><h3 style="margin:8px 0 4px">' + p.nome + '</h3><p>' + p.esp + '</p>' +
+      '<div class="nums"><div><b>' + p.anos + '</b><span>anos de experiência</span></div><div><b>' + p.implantes.toLocaleString('pt-BR') + '</b><span>implantes*</span></div></div>' +
+      '<a class="link-arrow" href="agenda.html?serv=' + p.servs[1] + '" style="margin-top:18px">Agendar com ' + p.nome.split(' ').slice(0, 2).join(' ') + I('arrow') + '</a></div></article>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

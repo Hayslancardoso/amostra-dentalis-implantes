@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendar avaliação · Dentalis Implantes</title>
+<meta name="description" content="Agende online sua avaliação digital com tomografia na Dentalis, Caxias do Sul. Escolha tratamento, profissional, dia e horário e adicione ao Google Agenda.">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="eyebrow rv">Agenda online · resposta imediata</p>
+      <h1 class="rv" style="font-size:clamp(34px,4.6vw,60px)">Escolha o melhor horário <span class="grad">para você.</span></h1>
+      <p class="lead rv">Quatro passos, menos de um minuto. No final, o horário vai direto para o seu Google Agenda.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:110px">
+    <div class="wrap">
+      <div class="ag-steps rv" id="steps"></div>
+      <div class="ag">
+        <div class="glass ag-box rv" id="box"></div>
+        <aside class="glass ag-sum rv" id="sum"></aside>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search), I = D.icon;
+  var st = { passo: 0, servId: null, profId: null, data: null, hora: null, mes: null };
+  var servs = D.db.get('servicos'), profs = D.db.get('profissionais');
+  if (qs.get('serv') && D.db.servico(qs.get('serv'))) { st.servId = qs.get('serv'); st.passo = 1; }
+  var origem = qs.get('origem') === 'quiz' ? 'Quiz do site' : 'Site';
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  st.mes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  var box = document.getElementById('box'), sum = document.getElementById('sum'), steps = document.getElementById('steps');
+  var NOMES = ['Tratamento', 'Profissional', 'Dia e horário', 'Seus dados'];
+
+  function renderSteps() {
+    steps.innerHTML = NOMES.map(function (n, k) { return '<span class="' + (k === st.passo ? 'on' : k < st.passo ? 'done' : '') + '"><i>' + (k < st.passo ? '✓' : k + 1) + '</i>' + n + '</span>'; }).join('');
+  }
+  function renderSum() {
+    var s = st.servId && D.db.servico(st.servId), p = st.profId && D.db.prof(st.profId);
+    function row(ic, lb, val) { return '<div class="sum-row' + (val ? '' : ' empty') + '">' + I(ic) + '<div><small>' + lb + '</small><b>' + (val || 'A escolher') + '</b></div></div>'; }
+    sum.innerHTML = '<h4>Resumo do agendamento</h4>' +
+      row('tooth', 'Tratamento', s && s.nome) + row('user', 'Profissional', p && p.nome) +
+      row('calendar', 'Data', st.data && cap(D.fmt.dataLonga(st.data))) + row('clock', 'Horário', st.hora && (st.hora + ' · ' + (s ? s.dur : 60) + ' min')) +
+      '<div class="sum-row">' + I('card') + '<div><small>Valor de referência</small><b>' + (s ? (s.preco ? 'a partir de ' + D.fmt.brl(s.preco) : 'Gratuita') : '—') + '</b></div></div>' +
+      '<p class="muted" style="font-size:12.5px;margin:18px 0 0;display:flex;gap:8px">' + I('shield') + 'Sem cobrança no agendamento. Cancelamento livre até 24h antes.</p>';
+  }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function go(n) { st.passo = n; render(); if (window.innerWidth < 900) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function nav(back, nextOk, nextTxt) {
+    return '<div style="display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap">' +
+      (back ? '<button class="btn btn-ghost" id="prev">' + I('chevL') + 'Voltar</button>' : '<span></span>') +
+      (nextTxt ? '<button class="btn btn-blue" id="next"' + (nextOk ? '' : ' disabled style="opacity:.4;pointer-events:none"') + '>' + nextTxt + I('arrow') + '</button>' : '') + '</div>';
+  }
+  function bindNav() {
+    var p = box.querySelector('#prev'), n = box.querySelector('#next');
+    if (p) p.onclick = function () { go(st.passo - 1); };
+    if (n) n.onclick = function () { go(st.passo + 1); };
+  }
+
+  function passo0() {
+    box.innerHTML = '<h3>' + I('tooth') + 'Qual tratamento?</h3><p class="muted" style="margin:0">Na dúvida, comece pela avaliação digital: é gratuita na primeira consulta.</p>' +
+      '<div class="choose">' + servs.map(function (s) {
+        return '<button class="ch' + (s.id === st.servId ? ' sel' : '') + '" data-id="' + s.id + '"><span class="ic-s">' + I(s.icone) + '</span><span><b>' + s.nome + '</b><small>' + s.dur + ' min · ' + (s.preco ? 'a partir de ' + D.fmt.brl(s.preco) : 'gratuita') + '</small></span></button>';
+      }).join('') + '</div>' + nav(false, !!st.servId, 'Escolher profissional');
+    box.querySelectorAll('.ch').forEach(function (b) {
+      b.onclick = function () { st.servId = b.dataset.id; if (st.profId && D.db.prof(st.profId).servs.indexOf(st.servId) < 0) st.profId = null; st.hora = null; go(1); };
+    });
+  }
+  function passo1() {
+    box.innerHTML = '<h3>' + I('user') + 'Com quem você prefere?</h3><p class="muted" style="margin:0">Mostramos só quem realiza este tratamento.</p>' +
+      '<div class="choose">' + profs.map(function (p) {
+        var ok = p.servs.indexOf(st.servId) > -1;
+        return '<button class="ch' + (p.id === st.profId ? ' sel' : '') + '" data-id="' + p.id + '"' + (ok ? '' : ' disabled') + '><img src="' + p.foto + '" alt=""><span><b>' + p.nome + '</b><small>' + p.esp + '</small></span></button>';
+      }).join('') +
+      '<button class="ch" data-id="auto"><span class="ic-s">' + I('sparkles') + '</span><span><b>Primeiro horário disponível</b><small>Qualquer profissional habilitado</small></span></button></div>' + nav(true, !!st.profId, 'Escolher data');
+    box.querySelectorAll('.ch').forEach(function (b) {
+      b.onclick = function () {
+        st.profId = b.dataset.id === 'auto' ? profs.filter(function (p) { return p.servs.indexOf(st.servId) > -1; })[0].id : b.dataset.id;
+        st.hora = null; go(2);
+      };
+    });
+    bindNav();
+  }
+  function passo2() {
+    var m = st.mes, ano = m.getFullYear(), mes = m.getMonth();
+    var limite = new Date(hoje); limite.setDate(limite.getDate() + 60);
+    var nomeMes = cap(m.toLocaleDateString('pt-BR', { month: 'long' })) + ' ' + ano;
+    var dias = new Date(ano, mes + 1, 0).getDate(), ini = new Date(ano, mes, 1).getDay();
+    var g = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(function (d) { return '<span class="dw">' + d + '</span>'; }).join('');
+    for (var k = 0; k < ini; k++) g += '<span></span>';
+    for (var d = 1; d <= dias; d++) {
+      var dt = new Date(ano, mes, d), s = D.fmt.ymd(dt);
+      var off = dt < hoje || dt > limite || dt.getDay() === 0 || !D.agenda.horarios(s, st.profId).some(function (h) { return h.livre; });
+      g += '<button data-d="' + s + '" class="' + (s === st.data ? 'sel ' : '') + (dt.getTime() === hoje.getTime() ? 'today' : '') + '"' + (off ? ' disabled' : '') + '>' + d + '</button>';
+    }
+    var prevOk = m > new Date(hoje.getFullYear(), hoje.getMonth(), 1), nextOk = new Date(ano, mes + 1, 1) <= limite;
+    var slots = '';
+    if (st.data) {
+      var hs = D.agenda.horarios(st.data, st.profId);
+      slots = '<h3 style="margin-top:30px">' + I('clock') + cap(D.fmt.dataLonga(st.data)) + '</h3><div class="slots">' +
+        hs.map(function (h) { return '<button data-h="' + h.hora + '"' + (h.livre ? '' : ' disabled') + (h.hora === st.hora ? ' class="sel"' : '') + '>' + h.hora + '</button>'; }).join('') + '</div>';
+    } else slots = '<p class="muted" style="margin-top:22px;font-size:14px">' + I('target') + ' Toque em um dia destacado para ver os horários livres.</p>';
+    box.innerHTML = '<h3>' + I('calendar') + 'Escolha o dia</h3><div class="cal"><div class="cal-head"><b>' + nomeMes + '</b><div class="cal-nav"><button id="mp" aria-label="Mês anterior"' + (prevOk ? '' : ' disabled') + '>' + I('chevL') + '</button><button id="mn" aria-label="Próximo mês"' + (nextOk ? '' : ' disabled') + '>' + I('chevR') + '</button></div></div><div class="cal-grid">' + g + '</div></div>' + slots + nav(true, !!st.hora, 'Continuar');
+    box.querySelector('#mp').onclick = function () { st.mes = new Date(ano, mes - 1, 1); passo2(); };
+    box.querySelector('#mn').onclick = function () { st.mes = new Date(ano, mes + 1, 1); passo2(); };
+    box.querySelectorAll('.cal-grid button').forEach(function (b) { b.onclick = function () { st.data = b.dataset.d; st.hora = null; passo2(); renderSum(); }; });
+    box.querySelectorAll('.slots button').forEach(function (b) { b.onclick = function () { st.hora = b.dataset.h; passo2(); renderSum(); }; });
+    bindNav();
+  }
+  function passo3() {
+    var u = D.auth.user() || {};
+    box.innerHTML = '<h3>' + I('file') + 'Confirme seus dados</h3><p class="muted" style="margin:0 0 22px">Usamos só para lembrar você da consulta. Nada sai do seu navegador nesta demonstração.</p>' +
+      '<form id="f" novalidate style="display:grid;gap:16px"><div class="two2">' +
+      '<label class="f">Nome completo<input name="nome" value="' + (u.nome || '').replace(/"/g, '') + '" autocomplete="name"><span class="hint"></span></label>' +
+      '<label class="f">WhatsApp<input name="fone" placeholder="(54) 9 0000-0000" inputmode="tel" autocomplete="tel"><span class="hint"></span></label></div>' +
+      '<label class="f">E-mail<input name="email" type="email" value="' + (u.email || '').replace(/"/g, '') + '" autocomplete="email"><span class="hint"></span></label>' +
+      '<label class="f">Conte em uma frase o que te incomoda (opcional)<textarea name="obs" rows="3" placeholder="Ex.: uso dentadura em cima e quero dentes fixos"></textarea></label>' +
+      '<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)"><input type="checkbox" name="lembrete" checked style="width:18px;height:18px;accent-color:#3B82F6">Quero lembrete no WhatsApp 24h antes</label>' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-ghost" id="prev">' + I('chevL') + 'Voltar</button><button class="btn btn-blue" id="conf">' + I('check') + 'Confirmar agendamento</button></div></form>';
+    var f = box.querySelector('#f');
+    var fone = f.fone; fone.oninput = function () {
+      var v = fone.value.replace(/\D/g, '').slice(0, 11), o = v;
+      if (v.length > 2) o = '(' + v.slice(0, 2) + ') ' + v.slice(2, 3) + (v.length > 3 ? ' ' + v.slice(3, 7) : '') + (v.length > 7 ? '-' + v.slice(7) : '');
+      fone.value = o;
+    };
+    function chk(el, ok, msg) { var l = el.closest('.f'); l.classList.toggle('err', !ok); l.classList.toggle('okk', ok); l.querySelector('.hint').textContent = ok ? '' : msg; return ok; }
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var a = chk(f.nome, f.nome.value.trim().split(/\s+/).length >= 2, 'Informe nome e sobrenome');
+      var b = chk(f.fone, f.fone.value.replace(/\D/g, '').length >= 10, 'Informe um telefone com DDD');
+      var c = chk(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()), 'E-mail inválido');
+      if (!(a && b && c)) { D.notify('Confira os campos destacados.', 'erro'); return; }
+      var bt = f.querySelector('#conf'); bt.innerHTML = '<span class="spinner"></span>Confirmando...'; bt.disabled = true;
+      setTimeout(function () {
+        var ag = D.agenda.criar({ data: st.data, hora: st.hora, servId: st.servId, profId: st.profId, cliente: f.nome.value.trim(), email: f.email.value.trim(), fone: f.fone.value, obs: f.obs.value.trim(), origem: origem });
+        sucesso(ag);
+      }, 900);
+    };
+    box.querySelector('#prev').onclick = function () { go(2); };
+  }
+  function sucesso(ag) {
+    var s = D.db.servico(ag.servId), p = D.db.prof(ag.profId);
+    steps.innerHTML = NOMES.map(function (n) { return '<span class="done"><i>✓</i>' + n + '</span>'; }).join('');
+    box.innerHTML = '<div class="ok-box"><div class="ok-ic">' + I('check') + '</div><span class="pill ok">Agendamento confirmado</span><h2 style="margin:16px 0 8px;font-size:clamp(26px,3vw,38px)">Tudo certo, ' + ag.cliente.split(' ')[0] + '!</h2>' +
+      '<p class="muted" style="max-width:480px;margin:0 auto">Te esperamos ' + D.fmt.dataLonga(ag.data) + ', às ' + ag.hora + '. Chegue 10 minutos antes.</p>' +
+      '<div class="ticket"><div><small>Tratamento</small><b>' + s.nome + '</b></div><div><small>Profissional</small><b>' + p.nome + '</b></div><div><small>Protocolo</small><b style="font-family:var(--fm)">#' + ag.id.slice(-6).toUpperCase() + '</b></div></div>' +
+      '<div class="ok-actions"><a class="btn btn-blue" href="' + D.agenda.gcalUrl(ag) + '" target="_blank" rel="noopener">' + I('google') + 'Adicionar ao Google Agenda</a><button class="btn btn-ghost" id="ics">' + I('download') + 'Baixar .ics</button><a class="btn btn-ghost" href="painel.html">' + I('activity') + 'Ver no meu painel</a></div></div>';
+    box.querySelector('#ics').onclick = function () { D.agenda.ics(ag); D.notify('Arquivo .ics baixado. Abra para salvar na agenda do celular.', 'ok'); };
+    D.notify('Agendamento confirmado! A clínica foi notificada.', 'ok');
+    renderSum();
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function render() {
+    renderSteps(); renderSum();
+    [passo0, passo1, passo2, passo3][st.passo]();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
